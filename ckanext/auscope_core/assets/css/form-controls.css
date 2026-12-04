@@ -1,0 +1,275 @@
+/* Opt-in metadata forms. CKAN, Scheming and Composite keep their own markup and behaviour. */
+.auscope-core-form-compact {
+  /* Core's base component selectors also read this token. */
+  --auscope-font-size-base: var(--auscope-form-control-size);
+  font-family: var(--auscope-form-font-family);
+  font-size: var(--auscope-form-control-size);
+  line-height: var(--auscope-form-line-height);
+}
+
+.auscope-core-form-compact .auscope-core-form-header h1 {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, var(--auscope-heading-1-size));
+  font-weight: var(--auscope-form-heading-weight);
+}
+
+.auscope-core-form-compact details.auscope-core-form-group {
+  margin-block-end: .75rem;
+}
+
+.auscope-core-form-compact summary.auscope-core-form-group-heading {
+  padding: .625rem .875rem;
+  font: inherit;
+  font-weight: var(--auscope-form-heading-weight);
+  border-radius: inherit;
+  overflow-wrap: anywhere;
+}
+
+.auscope-core-form-compact .auscope-core-form-group[open] > summary {
+  background-color: var(--auscope-form-surface);
+  border-block-end: 1px solid var(--auscope-color-lavender);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.auscope-core-form-compact .auscope-core-form-group > .auscope-core-form-group-body {
+  padding: .875rem;
+}
+
+.auscope-core-form-compact :is(.form-group, .control-group) {
+  margin-block-end: .875rem;
+  min-inline-size: 0;
+}
+
+.auscope-core-form-compact :is(.control-label, .form-label) {
+  margin-block-end: .25rem;
+  font-size: var(--auscope-form-label-size);
+  font-weight: var(--auscope-form-heading-weight);
+}
+
+.auscope-core-form-compact .control-required {
+  color: var(--auscope-form-error);
+}
+
+.auscope-core-form-compact :is(.help-block, .info-block, .form-text, .control-required-message),
+.auscope-core-form-compact .auscope-core-form-group-body > p:not(.error-block) {
+  margin-block: .25rem 0;
+  color: var(--auscope-form-muted);
+  font-size: var(--auscope-form-help-size);
+  line-height: var(--auscope-form-line-height);
+  overflow-wrap: anywhere;
+}
+
+.auscope-core-form-compact :is(.form-control, .form-select, .select2-choice, .select2-choices) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  min-block-size: 2.25rem;
+  border-color: var(--auscope-form-control-border);
+  font-family: inherit;
+  font-size: var(--auscope-form-control-size);
+  line-height: var(--auscope-form-line-height);
+  box-shadow: none;
+}
+
+.auscope-core-form-compact :is(.form-control, .form-select) {
+  padding-block: .3125rem;
+}
+
+.auscope-core-form-compact select.form-control:not([multiple]):not([size]) {
+  appearance: auto;
+}
+
+.auscope-core-form-compact textarea.form-control {
+  min-block-size: 5rem;
+}
+
+.auscope-core-form-compact .editor .editor-info-block {
+  color: var(--auscope-form-muted);
+  font-size: var(--auscope-form-help-size);
+  line-height: var(--auscope-form-line-height);
+}
+
+.auscope-core-form-compact :is(.form-control, .form-select):focus {
+  border-color: var(--auscope-color-primary);
+}
+
+.auscope-core-form-compact .select2-container .select2-choice {
+  display: flex;
+  align-items: center;
+  background-image: none;
+}
+
+.auscope-core-form-compact .select2-choice > .select2-chosen {
+  min-inline-size: 0;
+}
+
+.auscope-core-form-compact .select2-container-active :is(.select2-choice, .select2-choices) {
+  outline: var(--auscope-focus-ring-width) solid var(--auscope-focus-ring-color);
+  outline-offset: var(--auscope-focus-ring-offset);
+}
+
+.auscope-core-form-compact :is(.form-check-label, .checkbox label, .radio label, .checkbox-inline, .radio-inline) {
+  font-size: var(--auscope-form-label-size);
+  font-weight: var(--auscope-font-weight-base);
+}
+
+.auscope-core-form-compact :is(.form-check-label, .checkbox label, .radio label, .checkbox-inline, .radio-inline)::after {
+  content: none;
+}
+
+.auscope-core-form-compact :is([type="checkbox"], [type="radio"]) {
+  accent-color: var(--auscope-color-primary);
+}
+
+.auscope-core-form-compact :is(.error-block, .error-explanation, .auscope-composite__errors) {
+  color: var(--auscope-form-error);
+  font-size: var(--auscope-form-help-size);
+  line-height: var(--auscope-form-line-height);
+  overflow-wrap: anywhere;
+}
+
+.auscope-core-form-compact :is(
+  .has-error .form-control, .has-error .form-select,
+  .form-control[aria-invalid="true"], .form-select[aria-invalid="true"],
+  .has-error .select2-choice
+) {
+  border-color: var(--auscope-form-error);
+}
+
+.auscope-core-form-compact :is(.btn, .auscope-composite__toggle) {
+  min-block-size: 2.25rem;
+  font-size: var(--auscope-form-label-size);
+  line-height: var(--auscope-form-line-height);
+}
+
+.auscope-core-form-compact .btn {
+  --auscope-font-size-base: var(--auscope-form-label-size);
+  padding: .375rem .6875rem;
+}
+
+.auscope-core-form-compact .slug-preview {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Composite's public form classes, scoped to consumers of the compact bundle. */
+.auscope-core-form-compact .auscope-composite {
+  margin-block: 1rem;
+}
+
+.auscope-core-form-compact .auscope-composite:first-child {
+  margin-block-start: 0;
+}
+
+.auscope-core-form-compact .auscope-composite__heading {
+  margin-block-end: .625rem;
+}
+
+.auscope-core-form-compact .auscope-composite__heading h3 {
+  color: var(--auscope-color-heading);
+  font-size: var(--auscope-form-control-size);
+  font-weight: var(--auscope-form-heading-weight);
+}
+
+.auscope-core-form-compact .auscope-composite__rows {
+  gap: .625rem;
+}
+
+.auscope-core-form-compact .auscope-composite__row {
+  border-color: var(--auscope-color-border);
+}
+
+.auscope-core-form-compact .auscope-composite__row-header {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem .5rem;
+  padding: .25rem .625rem;
+  background: var(--auscope-form-surface);
+  border-radius: inherit;
+}
+
+.auscope-core-form-compact .auscope-composite__row-header:has(+ .auscope-composite__content:not([hidden])) {
+  border-block-end: 1px solid var(--auscope-color-border);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.auscope-core-form-compact :is(.auscope-composite__toggle, .auscope-composite__row-title) {
+  color: var(--auscope-color-primary);
+  font-weight: var(--auscope-form-heading-weight);
+  overflow-wrap: anywhere;
+}
+
+.auscope-core-form-compact .auscope-composite__toggle {
+  flex-basis: 8rem;
+  min-inline-size: 0;
+}
+
+.auscope-core-form-compact .auscope-composite__content {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(13.5rem, 40%)), 1fr));
+  gap: .75rem;
+  padding: .75rem;
+}
+
+.auscope-core-form-compact .auscope-composite__subfield > :is(.form-group, .control-group) {
+  margin-block-end: 0;
+}
+
+.auscope-core-form-compact .auscope-composite__checkboxes {
+  gap: .25rem .875rem;
+}
+
+.auscope-core-form-compact .auscope-composite__checkboxes .checkbox-inline {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: .375rem;
+  margin: 0;
+  padding: .3125rem 0;
+}
+
+.auscope-core-form-compact .auscope-composite__checkboxes input {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: .125rem 0 0;
+}
+
+.auscope-core-form-compact .auscope-composite__actions {
+  margin-block-start: .625rem;
+}
+
+.auscope-core-form-compact :is([data-composite-add], [data-composite-remove]) {
+  background-image: none;
+  box-shadow: none;
+}
+
+.auscope-core-form-compact [data-composite-add] {
+  --bs-btn-color: var(--auscope-color-primary);
+  --bs-btn-bg: var(--auscope-color-white);
+  --bs-btn-border-color: var(--auscope-form-control-border);
+  --bs-btn-hover-color: var(--auscope-color-primary);
+  --bs-btn-hover-bg: var(--auscope-form-surface);
+  --bs-btn-hover-border-color: var(--auscope-color-primary);
+  --bs-btn-active-color: var(--bs-btn-hover-color);
+  --bs-btn-active-bg: var(--bs-btn-hover-bg);
+  --bs-btn-active-border-color: var(--bs-btn-hover-border-color);
+}
+
+.auscope-core-form-compact [data-composite-remove] {
+  --bs-btn-color: var(--auscope-form-error);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--auscope-form-error);
+  --bs-btn-hover-bg: var(--auscope-color-white);
+  --bs-btn-hover-border-color: var(--auscope-form-error);
+  --bs-btn-active-color: var(--bs-btn-hover-color);
+  --bs-btn-active-bg: var(--bs-btn-hover-bg);
+  --bs-btn-active-border-color: var(--bs-btn-hover-border-color);
+  --bs-btn-disabled-color: var(--auscope-form-error);
+  --bs-btn-disabled-bg: transparent;
+  --bs-btn-disabled-border-color: transparent;
+}
+
+.auscope-core-form-compact :is(.auscope-composite__toggle, [data-composite-add], [data-composite-remove]):focus-visible {
+  outline: var(--auscope-focus-ring-width) solid var(--auscope-focus-ring-color);
+  outline-offset: var(--auscope-focus-ring-offset);
+}

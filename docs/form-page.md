@@ -70,3 +70,20 @@ RAiD is the initial consumer on CKAN 2.12.1 with Scheming 3.1.0. Verify template
 block and asset compatibility in each older CKAN stack before adopting.
 Confirm mobile layout and keyboard order with the repository's real stage
 names, field widgets and button sets.
+
+
+## Compact metadata controls
+
+Load `auscope_core/auscope-core-form-controls-css` and add
+`auscope-core-form-compact` to the metadata form or its page wrapper. Core
+exposes `auscope_core_form_controls_available` so consumers can check for the
+bundle when older Core versions are in use. The bundle supports native CKAN
+and Scheming controls, the Core vocabulary picker and Composite form rows.
+Load the form page and group bundles separately when using their snippets.
+
+The compact form defaults to Arial. A consumer with a verified web font
+licence can register Calibre in its own stylesheet and override
+`--auscope-form-font-family` with `"Calibre", Arial, "Segoe UI", sans-serif`.
+Register the available faces under that family with their licensed weights.
+Keep the fallback stack so users can read and use the form while fonts load.
+Core does not distribute font files.

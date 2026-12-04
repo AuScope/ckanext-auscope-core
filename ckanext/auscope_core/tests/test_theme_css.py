@@ -10,11 +10,18 @@ from ckanext.auscope_core.plugin import _apply_default
 PACKAGE_DIR = pathlib.Path(__file__).resolve().parent.parent
 ASSETS_DIR = PACKAGE_DIR / "assets"
 CSS_DIR = ASSETS_DIR / "css"
-CSS_FILES = ["tokens.css", "base.css", "components.css", "branding.css"]
+CSS_FILES = [
+    "tokens.css", "base.css", "components.css", "branding.css", "form-controls.css",
+]
 PUBLIC_DIR = PACKAGE_DIR / "public" / "auscope_core"
 IMAGES_DIR = PUBLIC_DIR / "images"
 
 TEXT_PAIRS = [  # >= 4.5
+    ("--auscope-form-muted", "--auscope-color-white"),
+    ("--auscope-form-muted", "--auscope-form-surface"),
+    ("--auscope-form-error", "--auscope-color-white"),
+    ("--auscope-form-error", "--auscope-form-surface"),
+    ("--auscope-color-primary", "--auscope-form-surface"),
     ("--auscope-color-text", "--auscope-color-white"),
     ("--auscope-color-text", "--auscope-color-surface"),
     ("--auscope-color-primary", "--auscope-color-white"),
@@ -30,6 +37,8 @@ TEXT_PAIRS = [  # >= 4.5
     ("--auscope-color-on-primary", "--auscope-home-search-tags-bg"),
 ]
 NON_TEXT_PAIRS = [  # >= 3.0
+    ("--auscope-form-control-border", "--auscope-color-white"),
+    ("--auscope-focus-ring-color", "--auscope-form-surface"),
     ("--auscope-focus-ring-color", "--auscope-color-white"),
     ("--auscope-focus-ring-color", "--auscope-color-surface"),
     ("--auscope-focus-ring-color", "--auscope-home-search-bg"),
