@@ -1,0 +1,31 @@
+{# name, label and value belong to the consumer. Only the persistent identifier is submitted. #}
+{% set control_id = id|default('field-' ~ name) %}
+{% set profiles = lookup_enabled|default(true) %}
+{% if profiles %}{% asset 'auscope_core/auscope-core-contributor-picker' %}{% endif %}
+<div class="auscope-core-contributor-picker"
+     {% if profiles %}data-module="auscope-core-contributor-picker"
+     data-module-endpoint="{{ h.url_for('auscope_core_vocabulary.contributor_lookup', provider='orcid') }}"{% endif %}>
+  <label class="form-label" for="{{ control_id }}">{{ label }}</label>
+  <input type="text" class="form-control" name="{{ name }}" id="{{ control_id }}"
+         value="{{ value or '' }}" data-contributor-input
+         spellcheck="false" autocapitalize="off"
+         {% if required|default(false) %}required{% endif %}
+         aria-describedby="{{ control_id }}-help"
+         {% if errors|default([]) %}aria-invalid="true"{% endif %}>
+  <p id="{{ control_id }}-help" class="form-text">
+    {{ help_text|default(_('Enter an existing ORCID iD or choose a search result below.')) }}
+  </p>
+  {% for error in errors|default([]) %}<p class="error-block">{{ error }}</p>{% endfor %}
+  {% if profiles %}
+    {% snippet 'snippets/auscope_core/vocabulary_picker.html',
+        name=name ~ '-search', id=control_id ~ '-search',
+        label=_('Find an ORCID researcher'), vocabulary='orcid', submit_value=false,
+        endpoint=h.url_for('auscope_core_vocabulary.contributor_search', provider='orcid'),
+        output_fields=[{'source': 'label'}],
+        placeholder=_('Search by name, ORCID iD or affiliation'),
+        help_text=_('Use the arrow keys to review results and Enter to select a researcher.') %}
+    {% if show_resolved_name|default(true) %}
+      <p class="form-text" data-contributor-name role="status" hidden></p>
+    {% endif %}
+  {% endif %}
+</div>
