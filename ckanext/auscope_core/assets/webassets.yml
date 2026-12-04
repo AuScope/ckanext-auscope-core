@@ -61,3 +61,11 @@ auscope-core-form-controls-css:
       - auscope_core/auscope_core-css
   contents:
     - css/form-controls.css
+
+auscope-core-contributor-picker:
+  output: ckanext-auscope_core/%(version)s-auscope-core-contributor-picker.js
+  extra:
+    preload:
+      - auscope_core/auscope-core-vocabulary-picker
+  contents:
+    - js/contributor-picker.js

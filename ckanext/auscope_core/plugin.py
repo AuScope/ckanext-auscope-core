@@ -20,7 +20,7 @@ from ckanext.auscope_core.services.vocabulary.for_ardc import (
 from ckanext.auscope_core.services.vocabulary.ror import (
     DEFAULT_BASE_URL as DEFAULT_ROR_BASE_URL,
 )
-from ckanext.auscope_core.views.vocabulary import blueprint as vocabulary_blueprint
+from ckanext.auscope_core.views.contributors import blueprint as vocabulary_blueprint
 
 log = logging.getLogger(__name__)
 
@@ -52,6 +52,7 @@ class AuscopeCorePlugin(plugins.SingletonPlugin):
     def get_helpers(self):
         return {
             "auscope_core_form_groups": form_groups,
+            "auscope_core_contributor_picker_available": lambda: True,
             "auscope_core_form_page_available": lambda: True,
             "auscope_core_form_controls_available": lambda: True,
         }

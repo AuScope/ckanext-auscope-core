@@ -954,3 +954,26 @@ the public Composite form classes. Consumers opt in per form and keep their
 field definitions, form actions and grouping configuration. Use Arial as the
 default within the compact form and expose the form font token for licensed
 consumer overrides.
+
+### Contributor discovery and delegated collection
+
+Contributor discovery uses a provider interface backed by the ORCID Public API.
+Use the existing vocabulary picker for explicit result selection and persist only
+the identifier submitted through the consumer's named input. Cache public data
+and application tokens within each worker. Consumer extensions own contributor
+policy, project metadata and standards mappings.
+
+ORCID identity authentication and project participation confirmation require
+separate provenance. Confirm delegated collection, downstream disclosure and
+the permitted release workflow with ORCID before using this component to
+publish delegated contributor associations. ISNI remains an identifier option
+in RAiD. Its SRU lookup interface can be evaluated as a separate provider after
+access and person-record filtering are verified.
+
+[ISNI database interfaces](https://isni.bowker.com/data-inputs-and-outputs)
+
+Public, verified ORCID email can be read through the contributor provider for
+consumers which enforce their own editor authorisation. Choose a verified
+public primary address when one is available. Public picker results and
+lookup responses exclude addresses. The application owns the privacy policy
+and any persisted name corrections or contact information.

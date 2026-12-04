@@ -61,6 +61,7 @@ def test_webassets_bundles_reference_existing_files():
         "auscope_core-css",
         "auscope_core-js",
         "auscope-core-vocabulary-picker",
+        "auscope-core-contributor-picker",
         "auscope-core-form-groups-css",
         "auscope-core-form-groups-js",
         "auscope-core-form-page-css",

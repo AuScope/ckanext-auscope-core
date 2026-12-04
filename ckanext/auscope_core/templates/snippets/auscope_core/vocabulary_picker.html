@@ -37,7 +37,7 @@ format (first, csv or json), and an optional initial value.
   </label>
   <input type="hidden"
          id="{{ control_id }}"
-         name="{{ name }}"
+         {% if submit_value|default(true) %}name="{{ name }}"{% endif %}
          value="{{ picker_initial_values|map(attribute='id')|join(',') }}"
          data-vocabulary-input
          data-label-id="{{ control_id }}-label"
@@ -45,7 +45,7 @@ format (first, csv or json), and an optional initial value.
          {% if required|default(false) %}required{% endif %}>
   {% for output in picker_outputs %}
     <input type="hidden"
-           name="{{ output.name }}"
+           {% if output.name %}name="{{ output.name }}"{% endif %}
            value="{{ output.initial|default('') }}"
            data-vocabulary-output
            data-value-source="{{ output.source|default('id') }}"

@@ -629,3 +629,40 @@ ckanext-auscope-core/
   FOR/EPSG reference comparison, providers and shared boundary
 - [docs/shared-vocabulary-picker-review.md](docs/shared-vocabulary-picker-review.md):
   legacy picker behaviour, storage mappings and adoption guidance
+
+### Contributor picker and ORCID Public API
+
+Use the opt-in snippet 'snippets/auscope_core/contributor_picker.html' with
+'name', 'label', 'value' and optional 'required', 'errors' and 'help_text'.
+The named form input contains the PID. The search and resolved public name are
+display-only. Consumers still define allowed PID schemes and validate the saved
+identifier on the server.
+
+Give the CKAN server process the following environment variables, using the
+deployment secret store for the client ID and secret. Leave credentials unset
+when local testing intercepts the HTTP routes with mocks.
+
+| Environment variable | Value |
+| --- | --- |
+| AUSCOPE_ORCID_ENVIRONMENT | 'sandbox' or 'production' (default). Restart CKAN after changing it. |
+| AUSCOPE_ORCID_CLIENT_ID | Public API client ID registered with the selected ORCID environment. |
+| AUSCOPE_ORCID_CLIENT_SECRET | Public API client secret for that same environment. |
+
+The provider obtains a server-side client-credentials token using '/read-public'.
+The routes '/api/auscope-core/v1/contributors/orcid?q=…' and
+'/api/auscope-core/v1/contributors/orcid/lookup?id=…' return public profile
+summaries. Search accepts an optional 'affiliation' filter. Each worker caches
+tokens until shortly before expiry, public summaries for five minutes and
+confirmed misses for up to 30 seconds. Coordinate quota across workers at the
+deployment edge when operating at scale. Keep researcher search terms out of
+routine access logs for these routes.
+
+An ORCID lookup and checksum establish discovery and identifier integrity.
+Before production use of delegated collection, confirm the workflow and
+downstream disclosure requirements with ORCID, in particular whether the
+researcher can provide an authenticated iD directly. Confirm the corresponding
+provenance representation with the consumer and any downstream API. Verify one
+exact ID, name search and affiliation search with real sandbox credentials.
+
+[Public API registration and search](https://info.orcid.org/documentation/api-tutorials/api-tutorial-searching-the-orcid-registry/)
+[Collecting and sharing ORCID iDs](https://info.orcid.org/documentation/collecting-and-sharing-orcid-ids/)

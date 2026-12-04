@@ -38,6 +38,9 @@
   }
 
   function displayText(item, vocabulary) {
+    if (vocabulary === "orcid") {
+      return [item.label, item.id, item.description].filter(Boolean).join(" — ");
+    }
     if (vocabulary === "epsg") {
       return item.id + " - " + item.label;
     }
