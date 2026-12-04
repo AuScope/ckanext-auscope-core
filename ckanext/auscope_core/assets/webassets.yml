@@ -52,3 +52,12 @@ auscope-core-form-page-css:
       - auscope_core/auscope_core-tokens
   contents:
     - css/form-page.css
+
+# Opt-in control density for metadata forms.
+auscope-core-form-controls-css:
+  output: ckanext-auscope_core/%(version)s-auscope-core-form-controls.css
+  extra:
+    preload:
+      - auscope_core/auscope_core-css
+  contents:
+    - css/form-controls.css

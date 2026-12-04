@@ -53,6 +53,7 @@ class AuscopeCorePlugin(plugins.SingletonPlugin):
         return {
             "auscope_core_form_groups": form_groups,
             "auscope_core_form_page_available": lambda: True,
+            "auscope_core_form_controls_available": lambda: True,
         }
 
     # IConfigurer

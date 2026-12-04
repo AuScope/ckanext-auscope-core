@@ -945,3 +945,12 @@ Static stages stay outside the keyboard tab order. Consumers can opt into
 native links or submit buttons using their existing routes and values.
 RAiD presents a single metadata stage on create and keeps its edit
 navigation. See the [form page UI contract](form-page.md).
+
+
+## Opt-in metadata form density
+
+Keep compact control styles in an opt-in Core bundle, including adapters for
+the public Composite form classes. Consumers opt in per form and keep their
+field definitions, form actions and grouping configuration. Use Arial as the
+default within the compact form and expose the form font token for licensed
+consumer overrides.
