@@ -20,7 +20,13 @@ from ckanext.auscope_core.services.vocabulary.for_ardc import (
 from ckanext.auscope_core.services.vocabulary.ror import (
     DEFAULT_BASE_URL as DEFAULT_ROR_BASE_URL,
 )
+from ckanext.auscope_core.services.vocabulary.nominatim import (
+    PREFIX as GEOGRAPHY_PREFIX,
+    search_enabled,
+    validate_geography_configuration,
+)
 from ckanext.auscope_core.views.contributors import blueprint as vocabulary_blueprint
+from ckanext.auscope_core.views.geography import blueprint as geography_blueprint
 
 log = logging.getLogger(__name__)
 
@@ -56,6 +62,9 @@ class AuscopeCorePlugin(plugins.SingletonPlugin):
             "auscope_core_form_page_available": lambda: True,
             "auscope_core_form_controls_available": lambda: True,
             "auscope_core_field_help_available": lambda: True,
+            "auscope_core_geographic_search_enabled": lambda: (
+                search_enabled(toolkit.config)
+            ),
         }
 
     # IConfigurer
@@ -70,7 +79,7 @@ class AuscopeCorePlugin(plugins.SingletonPlugin):
 
     # IBlueprint
     def get_blueprint(self):
-        return vocabulary_blueprint
+        return [vocabulary_blueprint, geography_blueprint]
 
     # IConfigurable
     def configure(self, config_: CKANConfig) -> None:
@@ -99,6 +108,8 @@ class AuscopeCorePlugin(plugins.SingletonPlugin):
             **common,
         )
 
+        validate_geography_configuration(config_, common)
+
     # IConfigDeclaration
     def declare_config_options(self, declaration, key) -> None:
         prefix = "ckanext.auscope_core.vocabulary"
@@ -124,3 +135,15 @@ class AuscopeCorePlugin(plugins.SingletonPlugin):
         declaration.declare(
             f"{prefix}.ror.base_url", DEFAULT_ROR_BASE_URL
         ).set_validators("not_empty")
+
+        for name, default in (
+            ("cache_slots", 512), ("cache_ttl_seconds", 900), ("min_interval_ms", 1000)
+        ):
+            declaration.declare(f"{GEOGRAPHY_PREFIX}.{name}", default).set_validators(
+                "not_empty convert_int"
+            )
+        declaration.declare(f"{GEOGRAPHY_PREFIX}.base_url", "")
+        declaration.declare(f"{GEOGRAPHY_PREFIX}.user_agent", "")
+        declaration.declare(
+            f"{GEOGRAPHY_PREFIX}.allow_public_nominatim", False
+        ).set_validators("boolean_validator")

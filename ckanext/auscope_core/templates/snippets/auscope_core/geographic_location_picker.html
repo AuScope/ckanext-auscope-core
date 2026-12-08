@@ -1,0 +1,94 @@
+{#
+Opt-in, single-value geographic picker. Pass name and label. Optional:
+id, selection (normalised result, or a dict with a saved id and optional label),
+output_fields (mapping of result keys to sibling input names), required, errors.
+Set show_remove or show_attribution to false when the surrounding form provides
+those controls. Set saved_label_has_context for comma-joined display snapshots.
+Use the full indexed name in Composite rows, including in the row template.
+#}
+{% set control_id = id|default('field-' ~ name) %}
+{% set selected = selection|default({}, true) %}
+{% set lookup = h.auscope_core_geographic_search_enabled() %}
+{% asset 'auscope_core/auscope-core-geographic-location-picker' %}
+{% asset 'auscope_core/auscope-core-geographic-location-picker-css' %}
+<div class="form-group auscope-core-geographic-location-picker"
+     data-module="auscope-core-geographic-location-picker"
+     {% if saved_label_has_context|default(false) %}data-saved-label-has-context{% endif %}
+     data-search-endpoint="{{ h.url_for('auscope_core_geography.geographic_search') if lookup else '' }}"
+     data-loading="{{ _('Searching for locations…') }}"
+     data-empty="{{ _('No matching locations. Try including the region or country.') }}"
+     data-ready="{{ _('Choose a location from the search results.') }}"
+     data-invalid-query="{{ _('Enter a place name to search.') }}"
+     data-invalid-link="{{ _('Enter an OpenStreetMap node, way or relation URL.') }}"
+     data-required="{{ _('Select a location or enter its OpenStreetMap link.') }}"
+     data-unconfigured="{{ _('Location search is not configured. You can still use an OpenStreetMap link.') }}"
+     data-timeout="{{ _('The location search timed out. Try again or enter an OpenStreetMap link.') }}"
+     data-busy="{{ _('Search is busy. Wait a moment and try again, or enter an OpenStreetMap link.') }}"
+     data-unavailable="{{ _('Location search is unavailable. You can still enter an OpenStreetMap link.') }}">
+  <input type="hidden" id="{{ control_id }}" name="{{ name }}"
+         value="{{ selected.get('id') or '' }}" data-location-value>
+  {% for key in ('schema_uri', 'label', 'type', 'region', 'country') %}
+    <input type="hidden" {% if (output_fields|default({})).get(key) %}name="{{ output_fields[key] }}"{% endif %}
+           value="{{ selected.get(key, '') or '' }}" data-location-output="{{ key }}">
+  {% endfor %}
+
+  <div class="auscope-core-geographic-location-picker__selection" data-location-selection hidden>
+    <i class="fa fa-map-marker" aria-hidden="true"></i>
+    <div id="{{ control_id }}-summary" data-location-summary>
+      <a data-location-object target="_blank" rel="noopener noreferrer">
+        <span data-location-name></span> <i class="fa fa-external-link" aria-hidden="true"></i>
+        <span class="visually-hidden">{{ _('(opens in a new tab)') }}</span>
+      </a>
+      <div data-location-context hidden></div>
+    </div>
+    <div class="auscope-core-geographic-location-picker__actions">
+      <button type="button" class="btn btn-outline-secondary btn-sm" data-location-change
+              aria-controls="{{ control_id }}-editor"
+              aria-describedby="{{ control_id }}-summary"><i class="fa fa-pencil" aria-hidden="true"></i> {{ _('Change') }}</button>
+      {% if show_remove|default(true) %}
+      <button type="button" class="btn btn-outline-secondary btn-sm" data-location-remove
+              aria-describedby="{{ control_id }}-summary">{{ _('Remove') }}</button>
+      {% endif %}
+    </div>
+  </div>
+
+  <div id="{{ control_id }}-editor" data-location-editor>
+    <label class="form-label" for="{{ control_id }}-query">{{ label }}</label>
+    <div class="auscope-core-geographic-location-picker__input-row">
+      <input type="text" id="{{ control_id }}-query" class="form-control"
+             autocomplete="off" maxlength="100" data-location-query
+             placeholder="{{ _('Search by place name') }}"
+             aria-describedby="{{ control_id }}-status{% if errors %} {{ control_id }}-errors{% endif %}"
+             {% if errors %}aria-invalid="true"{% endif %}
+             {% if required %}aria-required="true"{% endif %}>
+      <button type="button" class="btn btn-primary" data-location-search><i class="fa fa-search" aria-hidden="true"></i> {{ _('Search') }}</button>
+    </div>
+    <ul class="list-group list-unstyled mt-2" data-location-results hidden></ul>
+    <div class="form-text" id="{{ control_id }}-status" role="status" data-location-status>
+      {%- if not lookup -%}{{ _('Location search is not configured. You can still use an OpenStreetMap link.') }}{%- endif -%}
+    </div>
+    <div class="auscope-core-geographic-location-picker__secondary">
+      <details data-location-link-details>
+        <summary>{{ _('Use an OpenStreetMap link') }}</summary>
+        <p class="form-text" id="{{ control_id }}-uri-help">{{ _('Enter an OpenStreetMap node, way or relation URL.') }}</p>
+        <label class="visually-hidden" for="{{ control_id }}-uri">{{ _('OpenStreetMap link') }}</label>
+        <div class="auscope-core-geographic-location-picker__input-row">
+        <input type="text" class="form-control" id="{{ control_id }}-uri" autocomplete="off"
+               maxlength="200" data-location-uri placeholder="https://www.openstreetmap.org/relation/80500"
+               aria-describedby="{{ control_id }}-uri-help {{ control_id }}-status">
+          <button type="button" class="btn btn-outline-secondary" data-location-link>{{ _('Use link') }}</button>
+        </div>
+      </details>
+      <button type="button" class="btn btn-outline-secondary btn-sm" data-location-cancel hidden>{{ _('Cancel') }}</button>
+    </div>
+  </div>
+
+  {% if errors %}
+    <div id="{{ control_id }}-errors">
+      {% for error in errors %}<span class="error-block">{{ error }}</span>{% endfor %}
+    </div>
+  {% endif %}
+  {% if show_attribution|default(true) %}
+    {% snippet 'snippets/auscope_core/openstreetmap_attribution.html' %}
+  {% endif %}
+</div>

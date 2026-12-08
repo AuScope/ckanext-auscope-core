@@ -1,0 +1,100 @@
+.auscope-core-geographic-location-picker__input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: .375rem;
+}
+
+.auscope-core-geographic-location-picker .auscope-core-geographic-location-picker__input-row > :is(.form-control, .btn) {
+  align-self: start;
+  box-sizing: border-box;
+  block-size: var(--auscope-form-control-height, 2.25rem);
+  min-block-size: 0;
+  margin-block: 0;
+  margin-inline: 0;
+  font-size: var(--auscope-form-control-size, .875rem);
+}
+
+.auscope-core-geographic-location-picker .auscope-core-geographic-location-picker__input-row > .btn {
+  position: static;
+  transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3125rem;
+}
+
+.auscope-core-geographic-location-picker__selection {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  padding: .5rem .625rem;
+  border: 1px solid var(--auscope-color-border);
+  border-radius: var(--bs-border-radius, .25rem);
+}
+
+.auscope-core-geographic-location-picker__selection[hidden],
+.auscope-core-geographic-location-picker__secondary [hidden] {
+  display: none;
+}
+
+.auscope-core-geographic-location-picker__selection > .fa {
+  margin-block-start: .25rem;
+  color: var(--auscope-color-primary);
+}
+
+.auscope-core-geographic-location-picker [data-location-summary] {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.auscope-core-geographic-location-picker [data-location-object] {
+  font-weight: var(--auscope-form-heading-weight, 600);
+  text-decoration: underline;
+}
+
+.auscope-core-geographic-location-picker [data-location-object] .fa {
+  font-size: .75em;
+}
+
+.auscope-core-geographic-location-picker [data-location-context],
+.auscope-core-geographic-location-picker__secondary {
+  color: var(--auscope-form-muted);
+  font-size: var(--auscope-form-help-size, .8125rem);
+}
+
+.auscope-core-geographic-location-picker__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+}
+
+.auscope-core-geographic-location-picker__secondary {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  margin-block-start: .375rem;
+}
+
+.auscope-core-geographic-location-picker__secondary details {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.auscope-core-geographic-location-picker__secondary summary {
+  cursor: pointer;
+}
+
+.auscope-core-geographic-location-picker [data-location-choice] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.auscope-core-geographic-location-picker [data-location-choice] > * {
+  display: block;
+}
+
+.auscope-core-geographic-location-picker [data-location-status]:empty {
+  display: none;
+}

@@ -1010,3 +1010,13 @@ and retain ownership of their validation and storage rules.
 [Air Datepicker release](https://github.com/t1m0n/air-datepicker/releases/tag/v3.6.0)
 [Air Datepicker commit history](https://github.com/t1m0n/air-datepicker/commits/v3/)
 [Air Datepicker browser support](https://air-datepicker.com/)
+
+## Explicit search for geographic locations
+
+Core provides an opt-in OpenStreetMap picker with local syntax validation for
+typed object IDs and canonical object URLs. Provider search goes through CKAN and
+requires a user action. Search uses CKAN's shared Redis to bound cached responses
+and limit request starts across workers. The endpoint is configurable, and the
+public Nominatim service requires a separate opt-in. Consumers own their schema,
+saved selection fields and export mapping. See the
+[geographic location picker guide](geographic-location-picker.md).

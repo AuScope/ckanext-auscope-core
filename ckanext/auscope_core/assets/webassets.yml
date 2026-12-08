@@ -86,3 +86,17 @@ auscope-core-partial-date-js:
   contents:
     - vendor/air-datepicker-3.6.0/air-datepicker.js
     - js/partial-date.js
+
+# Opt-in explicit search and direct entry for named geographic locations.
+auscope-core-geographic-location-picker:
+  output: ckanext-auscope_core/%(version)s-auscope-core-geographic-location-picker.js
+  extra:
+    preload:
+      - base/main
+  contents:
+    - js/geographic-location-picker.js
+
+auscope-core-geographic-location-picker-css:
+  output: ckanext-auscope_core/%(version)s-auscope-core-geographic-location-picker.css
+  contents:
+    - css/geographic-location-picker.css

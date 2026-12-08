@@ -87,5 +87,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - name: Run vocabulary picker tests
-        run: node --test --test-isolation=none ckanext/auscope_core/tests/js/vocabulary-picker.test.js
+      - name: Run JavaScript tests
+        run: node --test ckanext/auscope_core/tests/js/*.test.js

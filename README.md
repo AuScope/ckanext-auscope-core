@@ -668,3 +668,9 @@ exact ID, name search and affiliation search with real sandbox credentials.
 
 [Public API registration and search](https://info.orcid.org/documentation/api-tutorials/api-tutorial-searching-the-orcid-registry/)
 [Collecting and sharing ORCID iDs](https://info.orcid.org/documentation/collecting-and-sharing-orcid-ids/)
+
+### Geographic location picker
+
+Use the opt-in picker for named geographic locations and OpenStreetMap object
+identifiers. The [geographic location picker guide](docs/geographic-location-picker.md)
+covers provider configuration, Composite integration and local testing.

@@ -158,8 +158,9 @@ def get_json(
     params: dict[str, Any] | None,
     timeout: tuple[int, int],
     max_response_bytes: int = MAX_RESPONSE_BYTES,
-) -> dict[str, Any]:
-    """GET and validate a bounded JSON object without leaking provider details."""
+    expected_type: type = dict,
+) -> Any:
+    """GET and validate bounded JSON without leaking provider details."""
     try:
         response = http_get(
             url,
@@ -210,9 +211,10 @@ def get_json(
                 raise VocabularyResponseError(
                     "vocabulary response is not valid JSON"
                 ) from error
-            if not isinstance(data, dict):
+            if not isinstance(data, expected_type):
+                kind = "object" if expected_type is dict else "array"
                 raise VocabularyResponseError(
-                    "vocabulary response must be a JSON object"
+                    f"vocabulary response must be a JSON {kind}"
                 )
             return data
         finally:
