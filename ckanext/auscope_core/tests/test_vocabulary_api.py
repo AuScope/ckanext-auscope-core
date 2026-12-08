@@ -1,6 +1,11 @@
 """Integration tests for the namespaced vocabulary HTTP API."""
 
 import pytest
+from bs4 import BeautifulSoup
+from ckan.plugins import toolkit
+from ckan.tests import factories
+
+from ckanext.auscope_core.services.doi import ResourceMetadata
 
 from ckanext.auscope_core.services.vocabulary import (
     VocabularyEntry,
@@ -143,3 +148,50 @@ def test_api_rejects_unknown_provider(app):
 
     assert response.status_code == 400
     assert response.json["error"]["code"] == "invalid_input"
+
+
+def test_doi_lookup_requires_login_and_returns_provider_metadata(app, monkeypatch):
+    route = "/api/auscope-core/v1/identifiers/doi/lookup?id=10.7914/0zmj-7e94"
+    assert app.get(route, status=403).json == {}
+    user = factories.UserWithToken()
+    requested = []
+
+    def lookup(identifier):
+        requested.append(identifier)
+        return ResourceMetadata("SAMWISE", "DataCite", "Dataset")
+
+    monkeypatch.setattr(
+        "ckanext.auscope_core.views.vocabulary.doi_lookup.lookup", lookup,
+    )
+    response = app.get(route, headers={"Authorization": user["token"]})
+    assert response.json == {
+        "suggestion": {
+            "title": "SAMWISE", "provider": "DataCite", "resource_type": "Dataset",
+        },
+    }
+    assert "no-store" in response.headers["Cache-Control"]
+    assert requested == ["10.7914/0zmj-7e94"]
+
+
+def test_standalone_pid_picker_keeps_existing_form_values(app):
+    with app.flask_app.test_request_context("/dataset/edit/example"):
+        markup = toolkit.render(
+            "snippets/auscope_core/pid_lookup.html",
+            extra_vars={
+                "id": "source-pid",
+                "name": "identifier",
+                "value": "10.7914/0zmj-7e94",
+                "scheme_name": "identifier_scheme",
+                "scheme_value": "https://doi.org/",
+                "targets": ["source-title", "source-type"],
+            },
+        )
+    picker = BeautifulSoup(markup, "html.parser").select_one("[data-pid-endpoint]")
+    assert picker["data-pid-endpoint"] == "/api/auscope-core/v1/identifiers/doi/lookup"
+    field = picker.select_one("[data-pid-value]")
+    assert field["name"] == "identifier"
+    assert field["value"] == "10.7914/0zmj-7e94"
+    options = picker.select_one('select[name="identifier_scheme"]')
+    assert options.select_one("option[selected]")["value"] == "https://doi.org/"
+    apply = picker.select_one("[data-pid-apply]")
+    assert apply["aria-controls"] == "source-title source-type"

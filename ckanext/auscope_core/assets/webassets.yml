@@ -100,3 +100,21 @@ auscope-core-geographic-location-picker-css:
   output: ckanext-auscope_core/%(version)s-auscope-core-geographic-location-picker.css
   contents:
     - css/geographic-location-picker.css
+
+# Opt-in persistent resource identifier input and DOI metadata preview.
+auscope-core-pid-lookup-js:
+  output: ckanext-auscope_core/%(version)s-auscope-core-pid-lookup.js
+  extra:
+    preload:
+      - base/main
+  contents:
+    - js/pid-identifiers.js
+    - js/pid-lookup.js
+
+auscope-core-pid-lookup-css:
+  output: ckanext-auscope_core/%(version)s-auscope-core-pid-lookup.css
+  extra:
+    preload:
+      - auscope_core/auscope_core-tokens
+  contents:
+    - css/pid-lookup.css

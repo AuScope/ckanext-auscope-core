@@ -4,9 +4,10 @@ from dataclasses import dataclass
 import json
 import math
 from typing import Any
-from urllib.parse import urlsplit
 
 import requests
+
+from ..urls import split_http_url
 
 MAX_QUERY_LENGTH = 100
 MAX_RESPONSE_BYTES = 1_000_000
@@ -131,21 +132,8 @@ def validate_client_configuration(
             raise VocabularyConfigurationError(
                 f"{name} must be a non-empty HTTP or HTTPS URL"
             )
-        try:
-            parsed = urlsplit(value)
-            port = parsed.port
-        except ValueError as error:
-            raise VocabularyConfigurationError(
-                f"{name} must be a valid HTTP or HTTPS URL"
-            ) from error
-        if (
-            parsed.scheme not in {"http", "https"}
-            or not parsed.hostname
-            or parsed.query
-            or parsed.fragment
-            or port is not None
-            and not 1 <= port <= 65535
-        ):
+        parsed = split_http_url(value)
+        if parsed is None or parsed.query or parsed.fragment:
             raise VocabularyConfigurationError(
                 f"{name} must be a valid HTTP or HTTPS base URL"
             )

@@ -674,3 +674,10 @@ exact ID, name search and affiliation search with real sandbox credentials.
 Use the opt-in picker for named geographic locations and OpenStreetMap object
 identifiers. The [geographic location picker guide](docs/geographic-location-picker.md)
 covers provider configuration, Composite integration and local testing.
+
+### Persistent identifier lookup
+
+Core provides PID syntax validation for DOI, Handle, RRID and Wayback Machine
+IDs, and an opt-in DOI metadata preview using DataCite and Crossref. See the
+[PID lookup integration guide](docs/pid-lookup.md) for the field, endpoint and
+consumer vocabulary contracts.

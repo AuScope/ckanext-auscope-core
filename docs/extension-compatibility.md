@@ -31,7 +31,7 @@ because that repository installs Core.
 | CKAN / integration profile | Status | Evidence and limitation |
 |---|---|---|
 | Core on CKAN 2.12.1 | **Verified** | The complete isolated suite passes on the exact `ckan/ckan-dev:2.12.1` image; packaging, template inheritance, asset loading and reusable components are covered. |
-| Core on CKAN 2.11.4 | **Unverified secondary target** | No full integration-suite result exists for this exact version. |
+| Core on CKAN 2.11.4 | **Verified secondary target** | On 8 December 2026, the isolated Core suite passed on the exact `ckan/ckan-dev:2.11.4` image. The PID picker and DOI endpoint were also verified in the focused vocabulary API suite. |
 | Core on CKAN 2.10.1 | **Unverified legacy migration target** | Not currently supported or verified; evaluate during Data/Sample migration. |
 | Data, Sample or PIDINST consumer stack on CKAN 2.12.1 | **Unverified** | Their schemas, consumer code, AuScope forks and optional extension combinations have not run together on 2.12.1. |
 | Any consumer stack on its current CKAN version | **Not verified by Core CI** | The reference inventory records configuration only; it is not a consumer test result. |
@@ -40,7 +40,7 @@ because that repository installs Core.
 
 | Concern | Data | Sample | PIDINST | Shared conclusion |
 |---|---|---|---|---|
-| CKAN | 2.10.1 | 2.10.1 | 2.11.4 | Core targets 2.12.1; older targets remain unverified |
+| CKAN | 2.10.1 | 2.10.1 | 2.11.4 | Core targets 2.12.1 and was verified on 2.11.4 |
 | Consumer extension | `auscope_theme` 0.0.1 | `igsn_theme` 0.0.1 | `pidinst_theme` 0.0.1 | Keep consumer-owned; each contains domain logic as well as presentation |
 | Authentication | local `oidc_pkce` 0.3.1 | same | same | Shared deployment capability, but not a Core dependency |
 | Scheming plugins | datasets | datasets, organizations | datasets, organizations, groups in production | Enable only the Scheming forms each repository uses |

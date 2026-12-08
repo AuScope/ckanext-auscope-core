@@ -1020,3 +1020,17 @@ and limit request starts across workers. The endpoint is configurable, and the
 public Nominatim service requires a separate opt-in. Consumers own their schema,
 saved selection fields and export mapping. See the
 [geographic location picker guide](geographic-location-picker.md).
+
+## Shared resource PID lookup
+
+Core owns resolver syntax, link validation, public DOI provider clients and
+the reusable preview control. Each registry can supply its own endpoint to
+enforce form-specific authorization and map provider types into its controlled
+vocabulary. The browser applies suggestions only to fields named by the
+consumer, after confirmation. The registry continues to own stored row
+schemas and validation beyond PID syntax.
+
+On 8 December 2026, 319 Core tests passed on CKAN 2.12.1. On CKAN 2.11.4,
+318 Core tests passed, with the subsequent standalone PID widget check
+verified in a focused 12-test vocabulary API run. The RAiD consumer was
+tested on CKAN 2.12.1.

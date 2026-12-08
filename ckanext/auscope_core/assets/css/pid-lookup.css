@@ -1,0 +1,113 @@
+.auscope-core-pid-lookup__input {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: .375rem;
+}
+
+.auscope-core-pid-lookup__input > button {
+  grid-column: 2;
+  white-space: nowrap;
+}
+
+.auscope-core-pid-lookup__result,
+.auscope-core-pid-lookup__status,
+.auscope-core-pid-lookup__tools {
+  margin-block: .375rem 0;
+  font-size: var(--auscope-form-help-size, .8125rem);
+}
+
+.auscope-core-pid-lookup__result {
+  padding: .625rem .75rem;
+  border: 1px solid var(--auscope-form-add-border, var(--bs-border-color));
+  border-radius: var(--bs-border-radius);
+  background: var(--auscope-form-surface, var(--bs-tertiary-bg));
+  overflow-wrap: anywhere;
+}
+
+.auscope-core-pid-lookup__heading,
+.auscope-core-pid-lookup__buttons,
+.auscope-core-pid-lookup__tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .375rem .625rem;
+}
+
+.auscope-core-pid-lookup__heading {
+  color: var(--auscope-color-heading);
+}
+
+.auscope-core-pid-lookup__badge {
+  display: inline-block;
+  padding: .125rem .5rem;
+  border-radius: var(--bs-border-radius-pill);
+  color: var(--auscope-color-primary);
+  background: var(--auscope-form-add-surface, var(--bs-tertiary-bg));
+  font-weight: 600;
+}
+
+.auscope-core-pid-lookup__fields {
+  display: grid;
+  gap: .375rem;
+  margin-block: .375rem .625rem;
+}
+
+.auscope-core-pid-lookup__fields > div {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: .25rem;
+}
+
+.auscope-core-pid-lookup__fields dt {
+  color: var(--auscope-form-muted);
+  font-weight: 500;
+}
+
+.auscope-core-pid-lookup__fields dd {
+  margin: 0;
+}
+
+.auscope-core-pid-lookup__tools .btn-link {
+  padding: 0;
+  font-size: inherit;
+}
+
+.auscope-core-pid-lookup__status[data-state="success"] {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  padding: .125rem .5rem;
+  border-radius: var(--bs-border-radius);
+  color: var(--bs-success-text-emphasis, var(--bs-success));
+  background: var(--bs-success-bg-subtle);
+}
+
+.auscope-core-pid-lookup__status[data-state="error"] {
+  color: var(--auscope-form-error, var(--bs-danger));
+}
+
+/* Core's inline-action rules also set display, so explicitly honor hidden. */
+.auscope-core-pid-lookup__input [data-pid-doi][hidden],
+.auscope-core-pid-lookup__tools [hidden],
+.auscope-core-pid-lookup__result[hidden],
+.auscope-core-pid-lookup__fields [hidden] {
+  display: none;
+}
+
+@media (max-width: 575.98px) {
+  .auscope-core-pid-lookup__input > button span {
+    display: none;
+  }
+
+  .auscope-core-pid-lookup__fields > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auscope-core-pid-lookup__status .fa-spin {
+    animation: none;
+  }
+}

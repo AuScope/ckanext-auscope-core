@@ -87,8 +87,10 @@ def test_picker_renders_in_composite_with_saved_selection(app, monkeypatch, enab
     picker = BeautifulSoup(markup, "html.parser").select_one("[data-search-endpoint]")
     assert picker.select_one("[data-location-search]") is not None
     assert picker["data-search-endpoint"] == (ROUTE if enabled else "")
-    assert ("not configured" in picker.select_one("[data-location-status]").text) is not enabled
-    assert picker.select_one("[data-location-link-details] [data-location-uri]") is not None
+    status = picker.select_one("[data-location-status]")
+    assert ("not configured" in status.text) is not enabled
+    locator = "[data-location-link-details] [data-location-uri]"
+    assert picker.select_one(locator) is not None
     assert picker.select_one("[data-location-value]")["name"] == name
     label = picker.select_one("[data-location-output=label]")
     assert label["name"] == "places-__index__-label"

@@ -2,7 +2,9 @@
 
 import logging
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, g, jsonify, request
+
+from ..services.doi import LookupBusy, doi_lookup
 
 import ckan.plugins.toolkit as toolkit
 
@@ -10,6 +12,7 @@ from ckanext.auscope_core.services.vocabulary import (
     EpsgVocabularyClient,
     ForVocabularyClient,
     InvalidVocabularyInput,
+    VocabularyError,
     VocabularyNotFound,
     VocabularyProviderError,
     VocabularyResponseError,
@@ -93,7 +96,8 @@ def vocabulary_search(provider: str):
         return jsonify({"items": [entry.as_dict() for entry in entries]})
     except (
         InvalidVocabularyInput,
-        VocabularyNotFound,
+        VocabularyError,
+    VocabularyNotFound,
         VocabularyProviderError,
         VocabularyResponseError,
     ) as error:
@@ -108,7 +112,8 @@ def vocabulary_lookup(provider: str, identifier: str):
         return jsonify({"item": client.lookup(identifier).as_dict()})
     except (
         InvalidVocabularyInput,
-        VocabularyNotFound,
+        VocabularyError,
+    VocabularyNotFound,
         VocabularyProviderError,
         VocabularyResponseError,
     ) as error:
@@ -119,3 +124,34 @@ def vocabulary_lookup(provider: str, identifier: str):
 def ror_lookup():
     """Accept a complete ROR URL in a query parameter."""
     return vocabulary_lookup("ror", request.args.get("id"))
+
+
+@blueprint.get("/api/auscope-core/v1/identifiers/doi/lookup")
+def doi_metadata():
+    """Suggest public DOI metadata to authenticated form users."""
+    body, status = {}, 403
+    if g.get("user"):
+        body, status = _doi_metadata(request.args.get("id", ""))
+    response = jsonify(body)
+    response.status_code = status
+    response.cache_control.no_store = True
+    response.vary.update(("Cookie", "Authorization"))
+    return response
+
+
+def _doi_metadata(identifier):
+    if len(identifier) > 512:
+        return {}, 400
+    try:
+        metadata = doi_lookup.lookup(identifier)
+    except InvalidVocabularyInput:
+        return {}, 400
+    except LookupBusy:
+        return {}, 429
+    except VocabularyError:
+        return {}, 503
+    return {"suggestion": {
+        "provider": metadata.provider,
+        "title": metadata.title,
+        "resource_type": metadata.resource_type,
+    } if metadata else None}, 200

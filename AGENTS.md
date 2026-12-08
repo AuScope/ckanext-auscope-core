@@ -20,7 +20,7 @@ Maintain one extension codebase across the AuScope CKAN versions where practical
 | CKAN version | Role | Compatibility status |
 |---|---|---|
 | 2.12.1 | Primary development and release target | Verified only when the current test suite passes against this exact version |
-| 2.11.4 | Secondary target for PIDINST | Targeted, but not yet verified |
+| 2.11.4 | Secondary target for PIDINST | Verified for Core on 8 December 2026 |
 | 2.10.1 | Legacy Data/Sample migration target | Evaluate during migration; not currently supported or verified |
 
 - Use CKAN 2.12.1 supported APIs as the baseline, choosing APIs also present in the

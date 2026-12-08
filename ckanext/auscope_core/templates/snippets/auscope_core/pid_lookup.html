@@ -1,0 +1,74 @@
+{% asset 'auscope_core/auscope-core-pid-lookup-css' %}
+{% asset 'auscope_core/auscope-core-pid-lookup-js' %}
+{% set scheme_box = scheme_container or id ~ '-scheme-options' %}
+<div class="auscope-core-pid-lookup" data-module="auscope-core-pid-lookup"
+     data-pid-endpoint="{{ endpoint or h.url_for('auscope_core_vocabulary.doi_metadata') }}"
+     data-pid-context="{{ lookup_context|default({})|tojson|forceescape }}"
+     data-pid-form-params="{{ form_params|default([])|join(' ') }}"
+     data-pid-external-validation="{{ 'true' if external_validation else 'false' }}"
+     data-invalid="{{ _('Enter a valid identifier that matches its scheme.') }}"
+     data-looking="{{ _('Looking up…') }}"
+     data-no-metadata="{{ _('No DOI metadata found. You can enter details manually.') }}"
+     data-busy="{{ _('Lookup is busy. Try again in a moment or continue manually.') }}"
+     data-lookup-failed="{{ _('DOI lookup is unavailable. You can enter details manually.') }}"
+     data-lookup-ready="{{ _('DOI metadata ready to review.') }}"
+     data-applied="{{ _('Suggestions applied.') }}"
+     data-dismissed="{{ _('Suggestions dismissed.') }}"
+     data-detected-scheme="{{ _('Detected scheme: {scheme}') }}"
+     data-selected-scheme="{{ _('Selected scheme: {scheme}') }}"
+     data-choose-scheme="{{ _('Choose scheme') }}"
+     data-change-scheme="{{ _('Change scheme') }}"
+     data-hide-scheme="{{ _('Hide scheme') }}">
+  <div class="auscope-core-pid-lookup__input">
+    <input type="text" class="form-control" id="{{ id }}" name="{{ name }}" value="{{ value }}"
+           data-pid-value inputmode="url" spellcheck="false"
+           {% if required %}required{% endif %}
+           {% if describedby %}aria-describedby="{{ describedby }}"{% endif %}
+           {% if placeholder %}placeholder="{{ placeholder }}"{% endif %}>
+    <button type="button" class="btn btn-primary auscope-core-action-add" data-pid-doi
+            aria-label="{{ _('Look up DOI') }}" aria-controls="{{ id }}-doi-result" hidden>
+      <i class="fa fa-search" aria-hidden="true"></i><span>{{ _('Look up DOI') }}</span>
+    </button>
+  </div>
+  <div class="auscope-core-pid-lookup__result" id="{{ id }}-doi-result" data-pid-doi-result hidden>
+    <div class="auscope-core-pid-lookup__heading">
+      <strong>{{ _('Suggested metadata') }}</strong>
+      <span class="auscope-core-pid-lookup__badge" data-pid-doi-source></span>
+    </div>
+    <dl class="auscope-core-pid-lookup__fields">
+      <div data-pid-doi-title hidden><dt>{{ _('Resource title') }}</dt><dd></dd></div>
+      <div data-pid-doi-type hidden><dt>{{ _('Resource type') }}</dt><dd></dd></div>
+    </dl>
+    <div class="auscope-core-pid-lookup__buttons">
+      <button type="button" class="btn btn-primary" data-pid-apply {% if targets %}aria-controls="{{ targets|join(' ') }}"{% endif %}>{{ _('Apply suggestions') }}</button>
+      <button type="button" class="btn btn-outline-secondary" data-pid-dismiss>{{ _('Dismiss') }}</button>
+    </div>
+  </div>
+  <p class="auscope-core-pid-lookup__status visually-hidden" data-pid-doi-status role="status">
+    <i class="fa fa-spinner fa-spin" data-pid-doi-loading aria-hidden="true" hidden></i>
+    <i class="fa fa-check-circle" data-pid-doi-success aria-hidden="true" hidden></i>
+    <span data-pid-doi-message></span>
+  </p>
+  <div class="auscope-core-pid-lookup__tools">
+    <span class="auscope-core-pid-lookup__badge" data-pid-scheme-badge hidden></span>
+    <button type="button" class="btn btn-link" data-pid-scheme-toggle
+            aria-expanded="true" aria-controls="{{ scheme_box }}" hidden>
+      {{ _('Change scheme') }}
+    </button>
+    <a data-pid-external {% if link %}href="{{ link }}"{% else %}hidden{% endif %}
+       target="_blank" rel="noopener noreferrer">{{ _('Open link') }} <i class="fa fa-external-link" aria-hidden="true"></i></a>
+  </div>
+  {% if not scheme_container %}
+    <div id="{{ scheme_box }}">
+      <label class="control-label" for="{{ id }}-scheme">{{ _('Identifier scheme') }}</label>
+      <select class="form-control" id="{{ id }}-scheme" {% if scheme_name %}name="{{ scheme_name }}"{% endif %}>
+        <option value="">{{ _('Detect automatically') }}</option>
+        {% for uri, label in [
+            ('https://doi.org/', _('DOI')), ('https://hdl.handle.net/', _('Handle')),
+            ('https://scicrunch.org/resolver/', _('RRID')), ('https://web.archive.org/', _('Web Archive'))] %}
+          <option value="{{ uri }}" {% if uri == scheme_value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  {% endif %}
+</div>
