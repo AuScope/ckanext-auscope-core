@@ -163,6 +163,8 @@ keep its font licence and attribution with the deployment.
 
 ## Shared templates and layouts
 
+[Partial-date picker](docs/partial-date.md) documents the opt-in calendar and text input.
+
 The shared header keeps CKAN's account controls, responsive menu and site search.
 It combines `ckan.site_logo` with `ckan.site_title`. The footer supplies the
 established three-column AuScope contact, NCRIS funding and community content plus

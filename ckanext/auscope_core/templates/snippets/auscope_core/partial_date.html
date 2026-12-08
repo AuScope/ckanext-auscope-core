@@ -1,0 +1,38 @@
+{% import 'macros/form.html' as form %}
+{% asset 'auscope_core/auscope-core-partial-date-css' %}
+{% asset 'auscope_core/auscope-core-partial-date-js' %}
+
+<div class="auscope-core-partial-date" data-auscope-partial-date>
+  <input type="text" id="{{ id }}" name="{{ name }}" value="{{ value | empty_and_escape }}"
+         placeholder="{{ placeholder or _('YYYY, YYYY-MM or YYYY-MM-DD') }}"
+         {{ form.attributes(dict({'class': 'form-control', 'autocomplete': 'off'}, **(attrs or {}))) }}>
+  <button type="button" class="auscope-core-partial-date__toggle" data-partial-date-toggle
+          aria-label="{{ _('Open calendar for {field}').format(field=label) }}"
+          aria-haspopup="dialog" aria-expanded="false">
+    <i class="fa fa-calendar" aria-hidden="true"></i>
+  </button>
+  <template data-partial-date-template>
+    <div class="auscope-core-partial-date-popup" popover="auto" role="dialog"
+         aria-label="{{ _('Calendar for {field}').format(field=label) }}">
+      <div class="auscope-core-partial-date-popup__modes" role="group" aria-label="{{ _('Date precision') }}">
+        <button type="button" data-view="years" aria-pressed="false">{{ _('Year') }}</button>
+        <button type="button" data-view="months" aria-pressed="false">{{ _('Month') }}</button>
+        <button type="button" data-view="days" aria-pressed="false">{{ _('Full date') }}</button>
+      </div>
+      <div class="auscope-core-partial-date-popup__navigation">
+        <button type="button" data-step="prev" aria-label="{{ _('Previous period') }}">
+          <i class="fa fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" data-period aria-live="polite"></button>
+        <button type="button" data-step="next" aria-label="{{ _('Next period') }}">
+          <i class="fa fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div data-calendar></div>
+      <div class="auscope-core-partial-date-popup__actions">
+        <button type="button" data-clear{% if required %} hidden{% endif %}>{{ _('Clear') }}</button>
+        <button type="button" data-close>{{ _('Close') }}</button>
+      </div>
+    </div>
+  </template>
+</div>

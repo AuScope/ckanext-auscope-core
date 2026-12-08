@@ -69,3 +69,20 @@ auscope-core-contributor-picker:
       - auscope_core/auscope-core-vocabulary-picker
   contents:
     - js/contributor-picker.js
+
+
+# Opt-in partial-date control.
+auscope-core-partial-date-css:
+  output: ckanext-auscope_core/%(version)s-auscope-core-partial-date.css
+  extra:
+    preload:
+      - auscope_core/auscope_core-tokens
+  contents:
+    - vendor/air-datepicker-3.6.0/air-datepicker.css
+    - css/partial-date.css
+
+auscope-core-partial-date-js:
+  output: ckanext-auscope_core/%(version)s-auscope-core-partial-date.js
+  contents:
+    - vendor/air-datepicker-3.6.0/air-datepicker.js
+    - js/partial-date.js

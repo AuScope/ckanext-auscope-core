@@ -66,6 +66,8 @@ def test_webassets_bundles_reference_existing_files():
         "auscope-core-form-groups-js",
         "auscope-core-form-page-css",
         "auscope-core-form-controls-css",
+        "auscope-core-partial-date-css",
+        "auscope-core-partial-date-js",
     }
     for bundle in bundles.values():
         assert bundle["output"].startswith("ckanext-auscope_core/")

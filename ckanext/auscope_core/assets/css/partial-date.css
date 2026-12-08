@@ -1,0 +1,119 @@
+.auscope-core-partial-date {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.auscope-core-partial-date-enabled .auscope-core-partial-date > input {
+  padding-inline-end: var(--auscope-form-control-height);
+}
+
+.auscope-core-partial-date__toggle {
+  display: none;
+  position: absolute;
+  inset-block: 1px;
+  inset-inline-end: 1px;
+  inline-size: var(--auscope-form-action-height);
+  border: 0;
+  border-radius: var(--bs-border-radius);
+  background: transparent;
+  color: var(--auscope-color-primary);
+}
+
+.auscope-core-partial-date-enabled .auscope-core-partial-date__toggle {
+  display: block;
+}
+
+.auscope-core-partial-date__toggle:hover,
+.auscope-core-partial-date__toggle[aria-expanded="true"] {
+  background: var(--auscope-form-add-surface);
+}
+
+.auscope-core-partial-date-popup {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  inline-size: min(18rem, calc(100vw - 1rem));
+  max-block-size: calc(100dvh - 1rem);
+  overflow: auto;
+  padding: .5rem;
+  border: 1px solid var(--auscope-form-control-border);
+  border-radius: var(--bs-border-radius);
+  background: var(--auscope-color-white);
+  color: var(--auscope-color-text);
+  font: var(--auscope-form-control-size) / var(--auscope-form-line-height) var(--auscope-form-font-family);
+  box-shadow: var(--bs-box-shadow);
+}
+
+.auscope-core-partial-date-popup .air-datepicker {
+  --adp-color: var(--auscope-color-text);
+  --adp-color-current-date: var(--auscope-color-primary);
+  --adp-color-other-month: var(--auscope-form-muted);
+  --adp-color-other-month-hover: var(--auscope-form-muted);
+  --adp-day-name-color: var(--auscope-form-muted);
+  --adp-cell-background-color-hover: var(--auscope-form-add-surface);
+  --adp-cell-background-color-selected: var(--auscope-color-primary);
+  --adp-cell-background-color-selected-hover: var(--auscope-color-primary-hover);
+  --adp-color-disabled: var(--auscope-form-control-border);
+  --adp-font-family: var(--auscope-form-font-family);
+  --adp-font-size: var(--auscope-form-control-size);
+  --adp-cell-border-radius: var(--bs-border-radius);
+  inline-size: 100%;
+  border: 0;
+  box-shadow: none;
+}
+
+.auscope-core-partial-date-popup .air-datepicker-nav {
+  display: none;
+}
+
+.auscope-core-partial-date-popup__modes,
+.auscope-core-partial-date-popup__navigation {
+  display: grid;
+  gap: .25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.auscope-core-partial-date-popup__navigation {
+  grid-template-columns: auto 1fr auto;
+  margin-block-start: .25rem;
+}
+
+.auscope-core-partial-date-popup__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .25rem;
+  padding-block-start: .25rem;
+  border-block-start: 1px solid var(--auscope-color-border);
+}
+
+.auscope-core-partial-date-popup button {
+  min-inline-size: var(--auscope-form-action-height);
+  min-block-size: var(--auscope-form-action-height);
+  padding-inline: .375rem;
+  border: 1px solid transparent;
+  border-radius: var(--bs-border-radius);
+  background: transparent;
+  color: var(--auscope-color-primary);
+  font: inherit;
+}
+
+.auscope-core-partial-date-popup button:hover:not(:disabled),
+.auscope-core-partial-date-popup [aria-pressed="true"] {
+  background: var(--auscope-form-add-surface);
+}
+
+.auscope-core-partial-date-popup [aria-pressed="true"] {
+  border-color: var(--auscope-color-primary);
+  font-weight: var(--auscope-form-heading-weight);
+}
+
+.auscope-core-partial-date-popup [data-period] {
+  font-weight: var(--auscope-form-heading-weight);
+}
+
+.auscope-core-partial-date__toggle:focus-visible,
+.auscope-core-partial-date-popup :is(button, [data-calendar-cell]):focus-visible {
+  z-index: 1;
+  outline: var(--auscope-focus-ring-width) solid var(--auscope-focus-ring-color);
+  outline-offset: -2px;
+}

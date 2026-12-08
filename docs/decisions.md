@@ -991,3 +991,22 @@ searches and exposes a cancellable change event for consumers that store
 identity-specific metadata. The compact repeating actions support CKAN styles
 that set button colours directly as well as styles using Bootstrap variables.
 Supplementary field help uses a native disclosure.
+
+
+### Opt-in partial-date entry
+
+Air Datepicker 3.6.0 provides year, month and day views with a dependency-free
+browser bundle. As reviewed on 8 December 2026, the latest npm release and latest
+visible commits on the v3 branch were from May 2025. Its release cadence is
+infrequent. The upstream browser target is modern browsers with CSS custom
+properties. AuScope's popup uses the native Popover API and the input remains
+editable in browsers without that API. Bundle the MIT-licensed distribution
+locally to avoid introducing a runtime service dependency.
+
+The Core snippet uses a text input as the source of truth. Air Datepicker
+renders the calendar without binding to that input. Consumers opt in explicitly
+and retain ownership of their validation and storage rules.
+
+[Air Datepicker release](https://github.com/t1m0n/air-datepicker/releases/tag/v3.6.0)
+[Air Datepicker commit history](https://github.com/t1m0n/air-datepicker/commits/v3/)
+[Air Datepicker browser support](https://air-datepicker.com/)
