@@ -51,16 +51,22 @@
   --auscope-heading-adjacent-spacing: 0.9375rem;
 
   /* Opt-in metadata form typography and colours */
-  --auscope-form-font-family: Arial, "Segoe UI", Roboto, sans-serif;
-  --auscope-form-control-size: 1rem;
-  --auscope-form-label-size: .9375rem;
-  --auscope-form-help-size: .875rem;
+  --auscope-form-font-family: system-ui, "Segoe UI", sans-serif;
+  --auscope-form-control-size: .875rem;
+  --auscope-form-label-size: .875rem;
+  --auscope-form-help-size: .8125rem;
+  --auscope-form-heading-size: 1rem;
+  --auscope-form-control-height: 2.25rem;
   --auscope-form-line-height: 1.45;
   --auscope-form-heading-weight: 600;
   --auscope-form-muted: #515765;
   --auscope-form-control-border: #858394;
   --auscope-form-surface: #f5f4f9;
   --auscope-form-error: #9c292d;
+  --auscope-form-action-height: 2rem;
+  --auscope-form-add-surface: #eeecfa;
+  --auscope-form-add-border: #8880a5;
+  --auscope-form-remove-surface: #fbefef;
 
   /* Focus */
   --auscope-focus-ring-color: var(--auscope-color-primary);

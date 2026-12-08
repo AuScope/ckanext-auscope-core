@@ -164,8 +164,26 @@
           self.select.append(new Option(item.text, item.id, true, true));
         });
 
+        var compactForm = this.el.closest(".auscope-core-form-compact");
+        var identifierPicker = this.options.vocabulary === "orcid" || this.options.vocabulary === "ror";
         this.select.select2({
           width: "100%",
+          dropdownParent: compactForm.length ? compactForm : undefined,
+          templateResult: function (item) {
+            if (!compactForm.length || !identifierPicker || !item.label) {
+              return item.text;
+            }
+            var result = $("<span>").append(
+              $("<span>").addClass("auscope-core-vocabulary-picker__result-name").text(item.label)
+            );
+            var details = self.options.vocabulary === "orcid"
+              ? [item.label === item.id ? "" : item.id, item.description]
+              : [[item.id, item.description].filter(Boolean).join(" · ")];
+            details.filter(Boolean).forEach(function (detail) {
+              result.append($("<span>").addClass("auscope-core-vocabulary-picker__result-detail").text(detail));
+            });
+            return result;
+          },
           placeholder: this.options.placeholder,
           allowClear: !this.multiple,
           ajax: {

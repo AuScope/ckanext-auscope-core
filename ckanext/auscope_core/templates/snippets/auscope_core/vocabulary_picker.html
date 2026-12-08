@@ -29,7 +29,7 @@ format (first, csv or json), and an optional initial value.
      data-module-no-results-message="{{ _('No matching values found.') }}"
      data-module-invalid-message="{{ _('Enter a valid search term.') }}"
      data-module-error-message="{{ _('Vocabulary search is temporarily unavailable. Try again.') }}">
-  <label class="form-label" id="{{ control_id }}-label" data-vocabulary-label for="{{ control_id }}">
+  <label class="form-label{% if visually_hidden_label|default(false) %} visually-hidden{% endif %}" id="{{ control_id }}-label" data-vocabulary-label for="{{ control_id }}">
     {% if required|default(false) %}
       <span class="control-required" title="{{ _('This field is required') }}">*</span>
     {% endif %}
@@ -41,7 +41,7 @@ format (first, csv or json), and an optional initial value.
          value="{{ picker_initial_values|map(attribute='id')|join(',') }}"
          data-vocabulary-input
          data-label-id="{{ control_id }}-label"
-         aria-describedby="{{ help_id }} {{ status_id }}{% if errors|default([]) %} {{ control_id }}-errors{% endif %}"{% if errors|default([]) %} aria-invalid="true"{% endif %}
+         aria-describedby="{% if help_text|default(true) %}{{ help_id }} {% endif %}{{ status_id }}{% if errors|default([]) %} {{ control_id }}-errors{% endif %}"{% if errors|default([]) %} aria-invalid="true"{% endif %}
          {% if required|default(false) %}required{% endif %}>
   {% for output in picker_outputs %}
     <input type="hidden"
@@ -58,9 +58,11 @@ format (first, csv or json), and an optional initial value.
       {% endfor %}
     </div>
   {% endif %}
-  <p class="form-text" id="{{ help_id }}" data-vocabulary-description>
-    {{ help_text|default(_('Type to search, then use the arrow keys and Enter to choose a value.')) }}
-  </p>
+  {% if help_text|default(true) %}
+    <p class="form-text" id="{{ help_id }}" data-vocabulary-description>
+      {{ help_text|default(_('Type to search, then use the arrow keys and Enter to choose a value.')) }}
+    </p>
+  {% endif %}
   <p class="form-text auscope-core-vocabulary-picker__status"
      id="{{ status_id }}"
      data-vocabulary-status data-vocabulary-description

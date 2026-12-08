@@ -977,3 +977,17 @@ consumers which enforce their own editor authorisation. Choose a verified
 public primary address when one is available. Public picker results and
 lookup responses exclude addresses. The application owns the privacy policy
 and any persisted name corrections or contact information.
+
+### Compact metadata forms and enhanced selects
+
+The compact form uses the local system font stack and shared AuScope tokens for
+native controls, Select2 and repeated actions. Compact identifier dropdowns
+mount under the form wrapper so their detached results inherit the theme and
+can extend beyond individual cards. Repeating-card layout belongs to Composite.
+
+The contributor picker can opt into search and manual entry modes that share
+one submitted input. The picker keeps the current identifier while the editor
+searches and exposes a cancellable change event for consumers that store
+identity-specific metadata. The compact repeating actions support CKAN styles
+that set button colours directly as well as styles using Bootstrap variables.
+Supplementary field help uses a native disclosure.

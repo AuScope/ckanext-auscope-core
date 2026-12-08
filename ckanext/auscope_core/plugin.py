@@ -55,6 +55,7 @@ class AuscopeCorePlugin(plugins.SingletonPlugin):
             "auscope_core_contributor_picker_available": lambda: True,
             "auscope_core_form_page_available": lambda: True,
             "auscope_core_form_controls_available": lambda: True,
+            "auscope_core_field_help_available": lambda: True,
         }
 
     # IConfigurer

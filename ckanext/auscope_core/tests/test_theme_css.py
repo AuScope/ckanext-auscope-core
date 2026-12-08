@@ -21,6 +21,9 @@ TEXT_PAIRS = [  # >= 4.5
     ("--auscope-form-muted", "--auscope-form-surface"),
     ("--auscope-form-error", "--auscope-color-white"),
     ("--auscope-form-error", "--auscope-form-surface"),
+    ("--auscope-form-error", "--auscope-form-remove-surface"),
+    ("--auscope-color-primary", "--auscope-form-add-surface"),
+    ("--auscope-color-primary", "--auscope-color-lavender"),
     ("--auscope-color-primary", "--auscope-form-surface"),
     ("--auscope-color-text", "--auscope-color-white"),
     ("--auscope-color-text", "--auscope-color-surface"),
@@ -38,6 +41,7 @@ TEXT_PAIRS = [  # >= 4.5
 ]
 NON_TEXT_PAIRS = [  # >= 3.0
     ("--auscope-form-control-border", "--auscope-color-white"),
+    ("--auscope-form-add-border", "--auscope-form-add-surface"),
     ("--auscope-focus-ring-color", "--auscope-form-surface"),
     ("--auscope-focus-ring-color", "--auscope-color-white"),
     ("--auscope-focus-ring-color", "--auscope-color-surface"),
