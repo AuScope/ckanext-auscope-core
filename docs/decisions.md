@@ -1034,3 +1034,11 @@ On 8 December 2026, 319 Core tests passed on CKAN 2.12.1. On CKAN 2.11.4,
 318 Core tests passed, with the subsequent standalone PID widget check
 verified in a focused 12-test vocabulary API run. The RAiD consumer was
 tested on CKAN 2.12.1.
+
+## Opt-in full-width metadata forms
+
+PIDINST, Data and Sample use template blocks to omit the sidebar and
+expand the primary column. Core uses a per-template flag so registries
+can adopt this layout for individual forms. Emptying CKAN's secondary
+block also activates its native sidebar-free wrapper styling. The
+existing primary content block supplies the form and its actions.

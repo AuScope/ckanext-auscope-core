@@ -92,6 +92,8 @@ def test_create_and_edit_forms_use_standard_page_layout(app):
     for url in ("/dataset/new", f"/dataset/edit/{dataset['name']}"):
         soup = _soup(app, url, headers=headers)
         assert soup.select_one("body > .main form#dataset-edit"), url
+        assert soup.select_one(".wrapper > aside.secondary"), url
+        assert soup.select_one(".wrapper > .primary.col-md-9"), url
         assert soup.select_one("body > footer.site-footer"), url
 
 

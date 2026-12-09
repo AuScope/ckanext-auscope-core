@@ -1,0 +1,15 @@
+{% ckan_extends %}
+
+{% block secondary %}
+  {% if not auscope_full_width_form %}{{ super() }}{% endif %}
+{% endblock %}
+
+{% block primary %}
+  {% if auscope_full_width_form %}
+    <div class="primary col-12" role="main">
+      {{ self.primary_content() }}
+    </div>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

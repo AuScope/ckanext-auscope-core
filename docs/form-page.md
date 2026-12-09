@@ -87,3 +87,20 @@ licence can register Calibre in its own stylesheet and override
 Register the available faces under that family with their licensed weights.
 Keep the fallback stack so users can read and use the form while fonts load.
 Core does not distribute font files.
+
+## Full-width form layout
+
+Set the layout flag at the top level of the consumer's create or edit
+template, after its inheritance tag. Use a dataset-type condition when
+the override also serves other dataset types.
+
+```jinja
+{% ckan_extends %}
+
+{% set auscope_full_width_form = dataset_type == 'raid' %}
+```
+
+Core omits the secondary column and uses a 12-column primary wrapper.
+CKAN still renders the existing primary content blocks and breadcrumbs.
+Set the flag in the specific page templates that need it. CKAN also uses
+its create form base for resource and access-related pages.
