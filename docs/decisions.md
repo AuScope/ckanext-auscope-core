@@ -1042,3 +1042,12 @@ expand the primary column. Core uses a per-template flag so registries
 can adopt this layout for individual forms. Emptying CKAN's secondary
 block also activates its native sidebar-free wrapper styling. The
 existing primary content block supplies the form and its actions.
+
+## Opt-in Calibre font declarations
+
+Core provides an optional Calibre Webassets bundle for the existing font tokens.
+The deployment owns the licensed WOFF files and serves them at the PIDINST URLs
+under `/base/fonts/`. Keeping the declarations in a separate bundle lets consumers
+enable them through `ckanext.auscope_core.calibre.enabled` once both files are served.
+
+The focused theme and CSS tests passed on CKAN 2.12.1 (75 tests). Ruff passed.

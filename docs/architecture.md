@@ -200,9 +200,10 @@ Consumers customise styling by overriding tokens in a later-loaded bundle, by
 `ckan.site_custom_css`, by overriding `auscope_core_styles`, or through
 `ckan.site_logo` / `ckan.favicon` (README "Theme and branding"). Brand assets and
 their licences are listed in `public/auscope_core/ASSETS-LICENSES.md`.
-The font tokens prefer the legacy `Calibre-light` and `Calibre-Medium` family names,
-but Core contains no `@font-face` URLs or binaries. Licensed consumers supply those
-faces in their own later-loaded bundle; otherwise the token fallbacks are used.
+The font tokens prefer `Calibre-light` and `Calibre-Medium`. The shared base
+template includes the Calibre Webassets bundle when
+`ckanext.auscope_core.calibre.enabled` is true. Consumers supply the licensed WOFF
+files under `/base/fonts/`. The font stacks retain their system fallbacks.
 CKAN 2.12.1 renders its account bar, header, page content (`.main` on ordinary
 pages and `.homepage` around the homepage sections) and footer as direct `body`
 children. Core uses that existing structure as a minimum-viewport-height flex

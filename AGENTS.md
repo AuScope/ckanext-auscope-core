@@ -86,8 +86,9 @@ Never copy credentials or `.env` values from these repositories.
 - Every new brand asset needs an entry in
   `ckanext/auscope_core/public/auscope_core/ASSETS-LICENSES.md`. Do not ship fonts
   or images without a known redistribution licence.
-- Keep the shared CSS free of `url()` references and of `!important` (except in the
-  reduced-motion block).
+- Keep the default shared CSS free of `url()` references and of `!important`
+  (except in the reduced-motion block). The opt-in Calibre stylesheet points to
+  the licensed WOFF files supplied by the deployment.
 
 ## Working rules
 

@@ -58,6 +58,9 @@ class AuscopeCorePlugin(plugins.SingletonPlugin):
     def get_helpers(self):
         return {
             "auscope_core_form_groups": form_groups,
+            "auscope_core_calibre_enabled": lambda: toolkit.config[
+                "ckanext.auscope_core.calibre.enabled"
+            ],
             "auscope_core_contributor_picker_available": lambda: True,
             "auscope_core_form_page_available": lambda: True,
             "auscope_core_form_controls_available": lambda: True,
@@ -112,6 +115,9 @@ class AuscopeCorePlugin(plugins.SingletonPlugin):
 
     # IConfigDeclaration
     def declare_config_options(self, declaration, key) -> None:
+        declaration.declare(
+            "ckanext.auscope_core.calibre.enabled", False
+        ).set_validators("boolean_validator")
         prefix = "ckanext.auscope_core.vocabulary"
         integer_options = {
             f"{prefix}.connect_timeout_seconds": 3,

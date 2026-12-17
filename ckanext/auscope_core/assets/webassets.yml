@@ -15,6 +15,12 @@ auscope_core-css:
     - css/components.css
     - css/branding.css
 
+# Opt-in faces for deployments serving the licensed WOFF files.
+auscope-core-calibre-css:
+  output: ckanext-auscope_core/%(version)s-auscope-core-calibre.css
+  contents:
+    - css/calibre.css
+
 auscope_core-js:
   output: ckanext-auscope_core/%(version)s-auscope_core.js
   contents:

@@ -74,8 +74,8 @@ consumer that makes it dark must also set `--bs-heading-color` and
 ## Known limitations
 
 - Calibre remains a consumer-supplied font. No redistribution permission or font
-  licence was present in either reference repository, so Core uses system fallbacks
-  unless a licensed consumer declares `Calibre-light` and `Calibre-Medium`.
+  licence was present in either reference repository. Licensed deployments can
+  serve the WOFF files and opt into Core's Calibre bundle.
 - The footer uses text for NCRIS funding rather than shipping the legacy NCRIS
   image because no redistribution permission was found. Consumers may add an
   approved asset through `auscope_footer_funding_branding` and must record its
