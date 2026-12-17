@@ -85,6 +85,7 @@
   --auscope-home-search-bg: var(--auscope-color-white);
   --auscope-home-search-color: var(--auscope-color-text);
   --auscope-home-search-tags-bg: var(--auscope-color-primary);
+  --auscope-home-tags-label-size: 1rem;
   --auscope-home-promotion-accent-width: 0.25rem;
   --auscope-logo-height: 3.75rem;
   --auscope-logo-height-sm: 2.75rem;
@@ -94,12 +95,20 @@
   --auscope-header-title-weight: 700;
   --auscope-header-mobile-row-gap: 0.5rem;
   --auscope-header-nav-size: 1.2rem;
+  --auscope-header-nav-padding-inline: 0.625rem;
+  --auscope-nav-active-width: 0.125rem;
+  --auscope-nav-active-offset: 0.3em;
   --auscope-account-nav-size: 1rem;
-  --auscope-footer-heading-size: 1.3125rem;
+  --auscope-footer-heading-size: var(--auscope-heading-3-size);
   --auscope-footer-heading-weight: 300;
+  --auscope-footer-heading-gap: 0.75rem;
   --auscope-footer-strong-letter-spacing: 0.035em;
-  --auscope-footer-column-spacing: 2.5rem;
-  --auscope-footer-bottom-spacing: 3.125rem;
-  --auscope-footer-acknowledgement-gap: 0.3125rem;
+  --auscope-footer-padding: 2rem;
+  --auscope-footer-mobile-padding-inline: 1rem;
+  --auscope-footer-column-spacing: 1.5rem;
+  --auscope-footer-bottom-spacing: 2rem;
+  --auscope-footer-bottom-size: 0.938rem;
+  --auscope-footer-acknowledgement-measure: 75ch;
+  --auscope-footer-acknowledgement-gap: 0.5rem;
   --auscope-footer-social-size: 1.25rem;
 }
