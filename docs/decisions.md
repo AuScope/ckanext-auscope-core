@@ -1051,3 +1051,14 @@ under `/base/fonts/`. Keeping the declarations in a separate bundle lets consume
 enable them through `ckanext.auscope_core.calibre.enabled` once both files are served.
 
 The focused theme and CSS tests passed on CKAN 2.12.1 (75 tests). Ruff passed.
+
+## Desktop footer spacing
+
+Use the wider acknowledgement measure and larger desktop spacing found in
+PIDINST while retaining compact spacing on phones. The muted footer text has
+its own colour token and contrast test. Consumers can place a funding mark in
+the existing funding branding block and use the shared funding logo class for
+responsive sizing.
+
+On CKAN 2.12.1, 76 focused theme tests and Ruff passed. Chrome verified the
+updated RAiD footer at 1440 px and 390 px.

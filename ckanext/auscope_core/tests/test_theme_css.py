@@ -33,6 +33,7 @@ TEXT_PAIRS = [  # >= 4.5
     ("--auscope-color-on-primary", "--auscope-color-primary-hover"),
     ("--auscope-color-primary-hover", "--auscope-color-white"),
     ("--auscope-footer-color", "--auscope-footer-bg"),
+    ("--auscope-footer-meta-color", "--auscope-footer-bg"),
     ("--auscope-nav-active-color", "--auscope-masthead-bg"),
     ("--auscope-masthead-color", "--auscope-masthead-bg"),
     ("--auscope-home-search-color", "--auscope-home-search-bg"),
