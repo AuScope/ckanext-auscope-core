@@ -127,39 +127,19 @@ Shipped images are served from `/auscope_core/images/`: `auscope-logo.png`,
 
 ### Calibre font support
 
-The established repositories use `CalibreWeb-Light.woff` and
-`CalibreWeb-Medium.woff`, but neither reference repository documents a licence that
-permits redistribution. Core therefore ships no font binaries and no font URLs. Its
-tokens use the legacy family names first, followed by maintained system fallbacks:
+Core's font stacks prefer `Calibre-light` and `Calibre-Medium`, followed by
+Inter, Segoe UI, Roboto, Arial and sans-serif. To enable Core's
+`auscope_core/auscope-core-calibre-css` bundle, serve licensed copies of the
+following files through the deployment and set
+`ckanext.auscope_core.calibre.enabled = true` in CKAN configuration.
 
-```css
---auscope-font-family-base: "Calibre-light", Inter, "Segoe UI", Roboto, Arial, sans-serif;
---auscope-font-family-medium: "Calibre-Medium", Inter, "Segoe UI", Roboto, Arial, sans-serif;
-```
+- `/base/fonts/CalibreWeb-Light.woff`
+- `/base/fonts/CalibreWeb-Medium.woff`
 
-A consumer with its own permission can serve the WOFF files and declare them in a
-consumer bundle loaded after Core:
-
-```css
-@font-face {
-  font-family: "Calibre-light";
-  src: url("/consumer/fonts/CalibreWeb-Light.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Calibre-Medium";
-  src: url("/consumer/fonts/CalibreWeb-Medium.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-```
-
-The EOT files are not needed for CKAN 2.12's supported browsers. A consumer must
-keep its font licence and attribution with the deployment.
+Deployments using the CKAN envvars plugin can set
+`CKANEXT__AUSCOPE_CORE__CALIBRE__ENABLED=true`. The setting defaults to false.
+Keep the font licence and attribution with the deployment. Core packages the
+stylesheet only.
 
 ## Shared templates and layouts
 

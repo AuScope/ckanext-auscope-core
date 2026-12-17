@@ -67,6 +67,20 @@ def test_stylesheets_load_after_core_and_are_served(app):
 
 
 @pytest.mark.ckan_config("ckan.plugins", "auscope_core")
+@pytest.mark.ckan_config("ckan.webassets.debug", "false")
+@pytest.mark.ckan_config("ckanext.auscope_core.calibre.enabled", "true")
+@pytest.mark.usefixtures("with_plugins", "clean_db")
+def test_calibre_opt_in_serves_stylesheet_with_static_urls(app):
+    sheets = _stylesheets(_soup(app))
+    (href,) = [url for url in sheets if url.endswith("-auscope-core-calibre.css")]
+    response = app.get(href)
+    assert response.status_code == 200
+    css = response.body
+    for face in ("Light", "Medium"):
+        assert f"/base/fonts/CalibreWeb-{face}.woff" in css
+
+
+@pytest.mark.ckan_config("ckan.plugins", "auscope_core")
 @pytest.mark.usefixtures("with_plugins", "clean_db")
 @pytest.mark.parametrize("name", IMAGES)
 def test_branding_image_served(app, name):

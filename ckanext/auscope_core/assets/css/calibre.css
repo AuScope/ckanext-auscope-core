@@ -1,0 +1,15 @@
+@font-face {
+  font-family: "Calibre-light";
+  src: url("/base/fonts/CalibreWeb-Light.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Calibre-Medium";
+  src: url("/base/fonts/CalibreWeb-Medium.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
